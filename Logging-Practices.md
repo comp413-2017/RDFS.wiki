@@ -9,4 +9,6 @@ The logging library we are using is [Easylogging++](https://github.com/muflihun/
 * ERROR
 * FATAL
 
+### Verbose Logging
+
 ## RDFS Best Practices
