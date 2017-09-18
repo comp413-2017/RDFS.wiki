@@ -1,5 +1,7 @@
 ## Pull Requests
 
+See [`CONTRIBUTING.md`](https://github.com/comp413-2017/RDFS/blob/develop/CONTRIBUTING.md).
+
 ## Branch Setup
 #### Release
 `develop`
