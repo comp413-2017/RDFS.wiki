@@ -1,12 +1,12 @@
 ## Pull Requests
 
 ## Branch Setup
-####Release
+#### Release
 `develop`
 
 Merge to develop once your feature or bug branch is stable
 
-####Feature + Bug Branches
+#### Feature + Bug Branches
 
 `feature/<feature-name>`
 
@@ -14,7 +14,7 @@ Merge to develop once your feature or bug branch is stable
 
 Feature-work and bug-fixes should be done in its corresponding branch. 
 
-####Sandboxes
+#### Sandboxes
 
 `sandbox/<net-id`
 
