@@ -12,7 +12,7 @@ Update periodically to develop when your feature or bug branch is stable. Make s
 
 `bug/<bug-name>`
 
-Feature-work and bug-fixes should be done in its corresponding branch. 
+Feature-work and bug-fixes should be done in their own corresponding branches.
 
 #### Sandboxes
 
