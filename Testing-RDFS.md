@@ -1,1 +1,0 @@
-This page will describe how to test RDFS.
