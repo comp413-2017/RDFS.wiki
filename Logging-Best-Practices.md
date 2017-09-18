@@ -17,8 +17,8 @@ EL++ has 10 levels (0 - 9) available. Below are the use cases for the levels tha
 * 9: Reserved for performance-tracking
 
 #### Verbose Usage
-`-v` set maximum verbosity (9)
-`-v=<x>` set verbosity level to x (0 - 9)
+* `-v` set maximum verbosity (9)
+* `-v=<x>` set verbosity level to x (0 - 9)
 
 ### A Note About Config Files
 Note that the logging file configuration requires a fully qualified path to the logging file, e.g. `/home/vagrant/rdfs/build/etc`
