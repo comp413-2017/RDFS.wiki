@@ -11,3 +11,6 @@ These are the "named" levels that EL++ provides. Below are the use cases for eac
 
 ### Verbose Logging Levels
 EL++ has 10 levels (0 - 9) available. Below are the use cases for the levels that we will be using.
+
+### A Note About Config Files
+Note that the logging file configuration requires a fully qualified path to the logging file.
