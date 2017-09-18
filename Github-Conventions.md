@@ -4,7 +4,7 @@
 #### Release
 `develop`
 
-Merge to develop once your feature or bug branch is stable
+Update periodically to develop when your feature or bug branch is stable. Make sure you submit a pull-request though.
 
 #### Feature + Bug Branches
 
