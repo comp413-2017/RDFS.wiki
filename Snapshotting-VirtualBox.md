@@ -1,1 +1,1 @@
-- snapshot instructions and pitfalls
+Do not try to backup your VM by saving the raw_storage.dvi!
