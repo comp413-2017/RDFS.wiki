@@ -5,7 +5,7 @@
 * [CLion Setup](https://github.com/comp413-2017/RDFS/wiki/Setting-up-RDFS-for-CLion-development)
 
 **RDFS Overviewl**
-* [Communication](https://github.com/comp413-2017/RDFS/wiki/Data-Flow-Overview)
+* [Data Flow](https://github.com/comp413-2017/RDFS/wiki/Data-Flow-Overview)
 
 **Style**
 * [Git / Github Conventions](https://github.com/comp413-2017/RDFS/wiki/Github-Conventions)
