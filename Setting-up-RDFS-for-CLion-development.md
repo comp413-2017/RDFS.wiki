@@ -1,5 +1,7 @@
 These are the steps I took to get RDFS project setup with CLion on OSX:
 
+TODO: get .proto files compiled and linked correctly
+
 * Make sure you have [homebrew](https://brew.sh/) and [MacPorts](https://www.macports.org/) installed
   * This is just what I used, there are probably other ways to download these programs.
 * Open RDFS/CMakeLists.txt with CLion (File > Import Project > choose file)
