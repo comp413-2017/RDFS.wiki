@@ -4,7 +4,7 @@
 * [Snapshotting VM](https://github.com/comp413-2017/RDFS/wiki/Snapshotting-VirtualBox)
 * [CLion Setup](https://github.com/comp413-2017/RDFS/wiki/Setting-up-RDFS-for-CLion-development)
 
-**RDFS Overviewl**
+**RDFS Overview**
 * [Data Flow](https://github.com/comp413-2017/RDFS/wiki/Data-Flow-Overview)
 
 **Style**
