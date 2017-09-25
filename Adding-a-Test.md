@@ -1,0 +1,4 @@
+- Tests should be placed in the `~/rdfs/test directory`.
+- After creating a new test file, modify the CMakeLists.txt file to create an executable to run those tests. 
+  - There is a file, `tests/run-all/run-all-tests.cc`, that creates an executable running all tests. If you create a new test executable, modify this to add yours.
+- If you add a new test executable, add it to `rdfs/.ci/test/main.sh`. Follow the existing alphabetized format.
