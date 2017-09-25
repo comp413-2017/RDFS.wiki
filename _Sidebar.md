@@ -1,11 +1,9 @@
 ### RDFS
-**General**
-* [Running RDFS](https://github.com/comp413-2017/RDFS/wiki/Running-RDFS)
-
 **RDFS Overview**
 * [Data Flow](https://github.com/comp413-2017/RDFS/wiki/Data-Flow-Overview)
 
 **Development**
+* [RDFS Setup](https://github.com/comp413-2017/RDFS/wiki/Running-RDFS)
 * [Snapshotting VM](https://github.com/comp413-2017/RDFS/wiki/Snapshotting-VirtualBox)
 * [CLion Setup](https://github.com/comp413-2017/RDFS/wiki/Setting-up-RDFS-for-CLion-development)
 * [Adding a Test](https://github.com/comp413-2017/RDFS/wiki/Adding-a-Test)
