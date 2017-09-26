@@ -1,6 +1,7 @@
 ### RDFS
 **RDFS Overview**
 * [Data Flow](https://github.com/comp413-2017/RDFS/wiki/Data-Flow-Overview)
+* [Zookeeper](https://github.com/comp413-2017/RDFS/wiki/Zookeeper-Overview)
 
 **Development**
 * [RDFS Setup](https://github.com/comp413-2017/RDFS/wiki/Running-RDFS)
