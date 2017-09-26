@@ -22,6 +22,6 @@ TODO: get .proto files compiled and linked correctly
   * Add this line to the bottom of your terminal profile
     * `export GTEST_ROOT="<path-to-googletest/include>"`
     * replace `<path-to- ... >` with the absolute pathname of the `include` directory in `googletest`.
-    * Note: you may have to quit/restart your terminal and/or CLion for this change to register.
+    * Note: you may have to quit/restart your terminal and/or CLion for this change to take effect.
 
  
