@@ -71,7 +71,29 @@ Each bullet point represents a root (`/`) level ZNode in ZooKeeper. The nested b
 ### create #
 - No locking required.
 - NameNode calls [`ZKNNClient::create_file(path, replication_factor, block_size, create_parent)`](https://github.com/comp413-2017/RDFS/blob/develop/zookeeper/source/zk_nn_client.cc#L593)
-  - ZKNNClient will create a ZNode at `/namespace/<path>`
+  - ZKNNClient will create a ZNode at `/fileSystem/<path>`
 - Returns success boolean.
-  - This *should* return the file info, since the client would not make the transaction if it could create the file at the given location. Currently, the client must make a file info request following this.
-- 
+  - This *should* return the file info, since the client would not make the transaction if it couldn't create the file at the given location. Currently, the client must make a file info request following this.
+- If file already exists ZK will throw an exception.
+
+### get_block_locations # 
+- No locking required.
+- NameNode calls [`ZKNNClient::get_block_locations(path, offset, length)`](https://github.com/comp413-2017/RDFS/blob/develop/zookeeper/source/zk_nn_client.cc#L867).
+  - Checks that the file is not under construction.
+  - Gets the block size for the file
+
+Let block_locations be a list of (block UUID, DataNode ID) tuples
+
+```
+for (i = offset/blocksize ... (offset + length)/blocksize) {
+  UUID = the name of “fileSystem/<path>/block-<i>”’s child ZNode
+  DataNode ID = child ZNode of “block_locations/<UUID>” that is closest to the client
+  Add (UUID, DataNode ID) to block_locations
+}
+return block_locations
+```
+- Proximity is determined by the DataNode's ["xmit"](https://github.com/comp413-2017/RDFS/blob/develop/zookeeper/source/zk_nn_client.cc#L958)
+
+### add_block #
+- No locking required.
+- NameNode calls `ZKNNClient::add_block(path, previousBlock)`
