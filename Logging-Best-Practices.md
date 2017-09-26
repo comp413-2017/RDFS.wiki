@@ -11,8 +11,6 @@ These are the "named" levels that EL++ provides. Below are the use cases for eac
 
 ### Verbose Logging Levels
 
-**For now, don't use verbosity until `feature/logging` has been merged to `/develop`**
-
 EL++ has 10 levels (0 - 9) available. Below are the use cases for the levels that we will be using.
 * 9: Reserved for performance-tracking
 
