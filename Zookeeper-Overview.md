@@ -23,8 +23,38 @@
 
 ## ZNode Tree Structure #  
 
-Each bullet point represents a root level ZNode in ZooKeeper. The nested bullet points represent ZNode children.
+Each bullet point represents a root (`/`) level ZNode in ZooKeeper. The nested bullet points represent ZNode children.
 
 \* Represents a mutable data element.
 
-- file_system
+\<words-in-angled-brackets\> denote a placeholder.
+
+- `/file_system`
+  - `<directory_name>: {* space_quota: long, * node_quota:int}`
+    - `<file_name>: {replication_factor: int, block_size: long, * under_construction: int, file_type: int, access_time: uint64, owner: string,  group: string, length: uint64}`
+      - `<block_id_seq>: {id: UUID}`
+- `/health`
+  - `datanodes`
+    - `<datanode_id>`
+      - `Heartbeat`
+      - `stats`
+      - `blocks`
+        - `<block_uuid>`
+- `/block_locations`
+  - `<block_uuid>: {file: string, replication_factor: int}`
+    - `<datanode-id>`
+- `/work_queues`
+  - `wait_for_acks`
+    - `<block_uuid>: {timeout : long, replication_factor : int}`
+      - `<datanode-id>`
+  - `replicate`
+    - `<datanode_id>`
+      - `<block_uuid>`
+  - `delete`
+    - `<datanode_id>`
+      - `<block_uuid>`
+  - `block_reports`
+    - `<datanode_id>`
+      - `<block_uuid>` with payload `size_of_block`
+
+![Figure 0: ZNode Tree Structure](https://i.imgur.com/LonQROx.png)
