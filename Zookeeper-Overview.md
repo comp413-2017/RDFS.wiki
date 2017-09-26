@@ -126,3 +126,7 @@ return block_locations
     - If UUID is in `/work_queues/wait_for_acks`, ensure that `/work_queues/wait_for_acks/<block_uuid>` has at least MIN_REPL_FACTOR children; 
     - Otherwise, return false
   - Return true
+
+## Block Management Use Cases #
+
+
