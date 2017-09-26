@@ -58,3 +58,15 @@ Each bullet point represents a root (`/`) level ZNode in ZooKeeper. The nested b
       - `<block_uuid>` with payload `size_of_block`
 
 ![Figure 0: ZNode Tree Structure](https://i.imgur.com/LonQROx.png)
+
+## File System Use Cases # 
+
+### mkdir # 
+- No locking required.
+- NameNode calls [`ZKNNClient::mkdir(path, create_parent)`](https://github.com/comp413-2017/RDFS/blob/develop/zookeeper/source/zk_nn_client.cc#L762)
+  - Creates a ZNode at `/fileSystem/<path>`
+- If directory already exists ZK will throw an exception.
+- No race conditions between mkdir and delete
+
+### create #
+- No locking required.
