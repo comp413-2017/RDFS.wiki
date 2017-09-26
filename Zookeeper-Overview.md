@@ -97,3 +97,32 @@ return block_locations
 ### add_block #
 - No locking required.
 - NameNode calls `ZKNNClient::add_block(path, previousBlock)`
+  - Checks that the file is under construction
+  - Checks last block was successfully ack’d (check `/work_queues/wait_for_acks/<block_uuid>`)
+  - Adds a sequential child ZNode to the path’s ZNode at `namespace/<path>/block-<#>`
+    - Generates a UUID and sets it as the new ZNode’s payload
+  - Creates a new ZNode at `block_locations/<UUID>`
+  - Chooses REPL_FACTOR target DataNodes to replicate the new block onto
+  - Create a ZNode at `/work_queues/wait_for_acks/<block_uuid>` with payload REPL_FACTOR
+  - Returns UUID of new block, DataNodes on which to replicate the new block
+
+### delete #
+- No locking required.
+- NameNode calls `ZKNNClient::delete(path, recursive)`
+  - Check that the file is not under construction
+  - Assumes path is to a file
+  - Get all the Block UUIDs for the file
+  - Multi-transaction:
+    - For each UUID:
+      - For each child ZNode DataNodeID in `/block_locations/<datanode_id>`
+        - Create a new sequential ZNode at `work_queues/delete/<datanode_id>/<block_id_seq>` with payload UUID
+    - Delete the ZNode corresponding to the path.
+
+### close #
+- No locking required.
+- NameNode calls `ZKNNClient::close(path)`
+  - Check that the file IS under construction
+  - For each block UUID in the file: 
+    - If UUID is in `/work_queues/wait_for_acks`, ensure that `/work_queues/wait_for_acks/<block_uuid>` has at least MIN_REPL_FACTOR children; 
+    - Otherwise, return false
+  - Return true
