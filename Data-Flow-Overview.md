@@ -15,7 +15,7 @@
     - [Transfer Server handles connections, write requests, read requests, and makes packets.](https://github.com/comp413-2017/RDFS/blob/dce1acf39f925e7460a91c91e502985b636039e2/rice-datanode/include/data_transfer_server.h)
 
 ## Datanode <--> Namenode communication
-- Occurs through zookeeper
+- Occurs through zookeeper ((wiki page)[https://github.com/comp413-2017/RDFS/wiki/Zookeeper-Overview]).
 - There is a Zookeeper Client running on each type of node, for communication with the zookeeper system.
   - [DataNode client](https://github.com/comp413-2017/RDFS/blob/develop/zookeeper/source/zk_dn_client.cc)
     - Talks to ZooKeeper to: notify NameNode of its health, process work items on queues.
