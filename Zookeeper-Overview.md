@@ -70,3 +70,8 @@ Each bullet point represents a root (`/`) level ZNode in ZooKeeper. The nested b
 
 ### create #
 - No locking required.
+- NameNode calls [`ZKNNClient::create_file(path, replication_factor, block_size, create_parent)`](https://github.com/comp413-2017/RDFS/blob/develop/zookeeper/source/zk_nn_client.cc#L593)
+  - ZKNNClient will create a ZNode at `/namespace/<path>`
+- Returns success boolean.
+  - This *should* return the file info, since the client would not make the transaction if it could create the file at the given location. Currently, the client must make a file info request following this.
+- 
