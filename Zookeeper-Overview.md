@@ -92,7 +92,7 @@ for (i = offset/blocksize ... (offset + length)/blocksize) {
 }
 return block_locations
 ```
-- Proximity is determined by the DataNode's ["xmit"](https://github.com/comp413-2017/RDFS/blob/develop/zookeeper/source/zk_nn_client.cc#L958)
+- Proximity is determined by the DataNode's ["xmit" count](https://github.com/comp413-2017/RDFS/blob/develop/zookeeper/source/zk_nn_client.cc#L958). This is the number of in-progress transmits for a DataNode.
 
 ### add_block #
 - No locking required.
