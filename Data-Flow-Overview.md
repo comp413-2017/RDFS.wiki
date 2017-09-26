@@ -11,4 +11,19 @@
 - Same structure as NameNode.
   - [`main.cc`](https://github.com/comp413-2017/RDFS/blob/develop/rice-datanode/source/main.cc#L23) with RPCServer initialization.
   - [Impl](https://github.com/comp413-2017/RDFS/blob/develop/rice-datanode/source/ClientDatanodeProtocolImpl.cc#L144) with handlers.
-  - DataNode’s RPCServer is also used as a [“transfer server.”](https://github.com/comp413-2017/RDFS/blob/develop/rice-datanode/source/main.cc#L52) This is used to stream data blocks between Datanode's and from clients to Datanodes.
+  - DataNode’s RPCServer is also used as a [“transfer server.”](https://github.com/comp413-2017/RDFS/blob/develop/rice-datanode/source/main.cc#L52) for communication [between Data Nodes](https://github.com/comp413-2017/RDFS/blob/dce1acf39f925e7460a91c91e502985b636039e2/rice-datanode/source/data_transfer_server.cc#L286) and from clients to Data Nodes.
+    - [Transfer Server handles connections, write requests, read requests, and makes packets.](https://github.com/comp413-2017/RDFS/blob/dce1acf39f925e7460a91c91e502985b636039e2/rice-datanode/include/data_transfer_server.h)
+
+## Datanode <--> Namenode communication
+- Occurs through zookeeper
+- There is a Zookeeper Client running on each type of node, for communication with the zookeeper system.
+  - [DataNode client](https://github.com/comp413-2017/RDFS/blob/develop/zookeeper/source/zk_dn_client.cc)
+    - Talks to ZooKeeper to: notify NameNode of its health, process work items on queues.
+  - [NameNode client](https://github.com/comp413-2017/RDFS/blob/develop/zookeeper/source/zk_nn_client.cc)
+    - Talks to ZooKeeper to: watch DataNode health, put items on DataNode work queues, [perform client-requested operations](https://github.com/comp413-2017/RDFS/blob/develop/zookeeper/source/zk_nn_client.cc#L213)
+
+## Protobuf
+- Google’s protobuffer is the serialization method that HDFS uses for RPC calls.
+- [RDFS replicates these RPC calls](https://github.com/comp413-2017/RDFS/blob/develop/proto/ClientNamenodeProtocol.proto#L41). The format of supported proto messages defines the RPC interface for a client to connect to a Datanode or Namenode.
+- Protos are defined [here](https://github.com/comp413-2017/RDFS/tree/develop/proto).
+
