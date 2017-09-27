@@ -59,7 +59,7 @@ Each bullet point represents a root (`/`) level ZNode in ZooKeeper. The nested b
 
 ![Figure 0: ZNode Tree Structure](https://i.imgur.com/LonQROx.png)
 
-## File System Use Cases # 
+## File System Use Cases for Zookeeper # 
 
 ### mkdir # 
 - No locking required.
@@ -127,6 +127,38 @@ return block_locations
     - Otherwise, return false
   - Return true
 
-## Block Management Use Cases #
+## Block Management Use Cases for Zookeeper #
 
+### ReportCorruptBlock #
+- No locking required.
+- Looks up current DataNodes for a block
+- Multi-transaction:
+  - Place BlockUUID in delete queue for any corrupt DataNode
+  - Place BlockUUID in replicate queue for a DataNode that does not currently have a replica of the block.
+
+### WaitForAcks Clean Up #
+- A NameNode needs to ensure that a block has been properly replicated after a client calls AddBlock. If not, it needs to create replication work items.
+- Iterates over the child ZNodes in `work_queues/wait_for_acks`
+  - If child has `REPL_FACTOR` children
+    - Lock that child
+    - Delete the child
+    - Delete lock
+  - If current time > child's replication timeout
+    - If that child has 0 children, do nothing
+    - Lock that child
+    - Find `REPL_FACTOR - child's number of children` target DataNodes to replicate onto
+      - Creat a ZNode at `word_queues/replicate/<target-ID>/block-<#>` with payload UUID.
+    - Delete the child
+    - Delete the lock
+
+### Processing Block Reports #
+- All NameNodes will watch on every child of `/work_queues/block_reports/` using `get_children`.
+- A watch is triggered by a new block report from DataNode with `<datanode_id>`:
+  - NameNode locks `/work_queues/block_reports/<datanode_id>`
+  - For every child ZNode UUID with payload `size_of_block`
+    - If `/health/datanodes/<datanode_id>/<UUID>` exists:
+      - 
+    - If `/health/datanodes/<datanode_id>/<UUID>` does not exist:
+      - 
+ 
 
