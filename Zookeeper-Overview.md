@@ -152,7 +152,7 @@ return block_locations
     - Delete the lock
 
 ### Processing Block Reports #
-- All NameNodes will watch on every child of `/work_queues/block_reports/` using `get_children`.
+- All NameNodes will watch the children of `/work_queues/block_reports/` using `get_children`.
 - A watch is triggered by a new block report from DataNode with `<datanode_id>`:
   - NameNode locks `/work_queues/block_reports/<datanode_id>`, and for each child ZNode UUID with payload `size_of_block`:
     - If `/health/datanodes/<datanode_id>/<UUID>` exists:
@@ -168,6 +168,17 @@ return block_locations
 - Note: the lock on `/work_queues/block_reports/<datanode_id>` is not deleted until after processing `/health/datanodes/<datanode_id>/blocks`.
 
 ## Cluster Health Use Cases for Zookeeper #
-- todo
+
+### Watching for DataNode death #
+- Each NameNode watches all ZNodes at `/health/datanodes/<datanode_id>`.
+- If the watch is triggered and there is no ephemeral ZNode child for a DataNode
+  - Lock `/health/datanodes/<datanode_id>`
+  - For each block (ZNode UUID) in `/health/datanodes/<datanode_id>/blocks`:
+    - Delete ZNode `/block_locations/<UUID>/<datanode_id>`.
+    - Find a new target DataNode for the block.
+    - If `/work_queues/delete/<datanode_id>/<UUID>` does not exist, create `/work_queues/replicate/<targetID>/<UUID>`
+  - For each ZNode in `/work_queues/replicate/<datanode_id>/`, re-replicate the block and delete the ZNode.
+  - Delete ZNode `/health/datanodes/<datanode-id>` recursively.
+  - Delete the lock.
  
 
