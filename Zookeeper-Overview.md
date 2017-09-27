@@ -216,3 +216,6 @@ return block_locations
 - Create `/work_queues/blockreport/<datanode_id>`
 - For each block with <block_uuid> on the DataNode:
   - Create `/work_queues/blockreport/<datanode_id>/<block_uuid>` with payload `size_of_block`
+
+
+[Link to the doc this was mostly copied from.](https://docs.google.com/document/d/1U5Z094V9YLq70zpDrPuP7c5TrMZmYw_EZ2oDh-ciKMk/edit?usp=sharing)
