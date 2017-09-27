@@ -181,4 +181,38 @@ return block_locations
   - Delete ZNode `/health/datanodes/<datanode-id>` recursively.
   - Delete the lock.
  
+## DataNode Use Cases for Zookeeper #
 
+### BlockReceived #
+- Acknowledges that this DataNode has received some block with <UUID>.
+- Locks `/work_queues/wait_for_acks/<block-uuid>`
+- Creates `/work_queues/wait_for_acks/<block-uuid>/<datanode-id>`
+- Deletes lock.
+- Create `/block_locations/<block-uuid>/<datanode-id>`
+- Create `/health/datanodes/<datanode-id>/<block-uuid>` with payload `size_of_block`.
+
+### Replicating Blocks #
+- DataNodes watch `/work_queues/replicate/<datanode_id>`
+- When the watch is triggered, the DataNode reads the first child's payload `block_uuid`.
+- DataNode replicates block with the given UUID.
+- DataNode deletes `/work_queues/replicate/<datanode_id>/<block_uuid>`
+- Creates `/health/datanodes/<datanode_id>/<block_uuid>` with payload `size_of_block`
+- Creates `/block_locations/<block_uuid>/<datanode_id>`
+
+### Deleting Blocks #
+- DataNodes watch `/work_queues/delete/<datanode_id>/`
+- When the watch is triggered, the DataNode reads the first child's payload `block_uuid`.
+- DataNode deletes the block with the given UUID.
+- DataNode deletes `/work_queues/delete/<datanode_id>/`
+- DataNode deletes `/health/datanodes/<datanode_id>/<block_uuid>`
+- DataNode deletes `/block_locations/<block_uuid>/<datanode_id>/`
+
+### Writing a heartbeat #
+- Create `/health/datanodes/<datanode_id>/heartbeat` if it doesn't exist.
+  - This ZNode has `DATANODE_IS_DEAD` timeout.
+- Write each storage failure sequentially to `/health/datanodes/<datanode_id>/failures`
+
+### Writing a Block Report #
+- Create `/work_queues/blockreport/<datanode_id>`
+- For each block with <block_uuid> on the DataNode:
+  - Create `/work_queues/blockreport/<datanode_id>/<block_uuid>` with payload `size_of_block`
