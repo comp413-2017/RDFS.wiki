@@ -8,6 +8,7 @@
 * [Snapshotting VM](https://github.com/comp413-2017/RDFS/wiki/Snapshotting-VirtualBox)
 * [CLion Setup](https://github.com/comp413-2017/RDFS/wiki/Setting-up-RDFS-for-CLion-development)
 * [Adding a Test](https://github.com/comp413-2017/RDFS/wiki/Adding-a-Test)
+* [2016 TODOs](https://github.com/comp413-2017/RDFS/wiki/2016-TODOs)
 
 **Style**
 * [Git / Github Conventions](https://github.com/comp413-2017/RDFS/wiki/Github-Conventions)
