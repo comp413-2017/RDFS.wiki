@@ -154,11 +154,20 @@ return block_locations
 ### Processing Block Reports #
 - All NameNodes will watch on every child of `/work_queues/block_reports/` using `get_children`.
 - A watch is triggered by a new block report from DataNode with `<datanode_id>`:
-  - NameNode locks `/work_queues/block_reports/<datanode_id>`
-  - For every child ZNode UUID with payload `size_of_block`
+  - NameNode locks `/work_queues/block_reports/<datanode_id>`, and for each child ZNode UUID with payload `size_of_block`:
     - If `/health/datanodes/<datanode_id>/<UUID>` exists:
-      - 
+      - Check that payload sizes are equal.
+      - If not, report `<datanode_id>`'s block as corrupt.
     - If `/health/datanodes/<datanode_id>/<UUID>` does not exist:
-      - 
+      - Create `/health/datanodes/<datanode_id>/<UUID>` with payload `size_of_block`.
+      - Create a new ZNode at `/block_locationr/<UUID>/<datanode_id>`
+  - NameNode checks `/health/datanodes/<datanode_id>/blocks`, and for each child ZNode UUID with payload `size_of_block`:
+    - If `/work_queues/blockreport/<datanode_id>/<UUID>` does not exist:
+      - Delete `/health/datanodes/<datanode_id>/blocks/<UUID>`
+      - Delete `/block_locations/<UUID>/<datanode_id>`
+- Note: the lock on `/work_queues/block_reports/<datanode_id>` is not deleted until after processing `/health/datanodes/<datanode_id>/blocks`.
+
+## Cluster Health Use Cases for Zookeeper #
+- todo
  
 
