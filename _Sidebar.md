@@ -11,6 +11,7 @@
 * [2016 TODOs](https://github.com/comp413-2017/RDFS/wiki/2016-TODOs)
 
 **Style**
+* [Code Reviews](https://github.com/comp413-2017/RDFS/wiki/How-to-Code-Review)
 * [Git / Github Conventions](https://github.com/comp413-2017/RDFS/wiki/Github-Conventions)
 * [Logging Best Practices](https://github.com/comp413-2017/RDFS/wiki/Logging-Best-Practices)
 * [C++ Style Guide](https://github.com/comp413-2017/RDFS/wiki/CPP-Style-Guide)
