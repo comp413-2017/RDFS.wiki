@@ -10,4 +10,5 @@ Each method should have an accompanying comment explaining its function, inputs,
 ~~~
 commenting syntax. 
 
-We will be using Doxygen to create documentation pages for the project. Instructions on how to incorporate Doxygen will be uploaded soon.
+We will be using Doxygen to create documentation pages for the project. To install Doxygen follow the instructions linked here: http://www.stack.nl/~dimitri/doxygen/manual/install.html. 
+Use the Doxyfile in the RDFS directory for generating the docs. The generated docs should be located in the html and latex directories.
