@@ -31,4 +31,5 @@ Functions should be as short as possible, with each function performing a single
 Overloading is preferable to using default arguments, so if you have a function that can take in different sets of parameters you should create a overloaded function for each parameter set. Default parameters can often lead to confusing logic which can be separated out into multiple functions. 
 
 **Naming**
+
 Names of variables, functions, and classes should be optimized to be as clear as possible. Use of abbreviations and shorthand are acceptable in cases where their meaning is common knowledge, but if the longer versions are preferred. As far as casing goes, class and method names should use CamelCase while variable names should use snake_case. 
