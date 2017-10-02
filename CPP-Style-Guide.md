@@ -14,3 +14,17 @@ We will be using Doxygen to create documentation pages for the project. To insta
 Use the Doxyfile in the RDFS directory for generating the docs by using the command `doxygen Doxyfile`. The generated docs should be located in the html and latex directories.
 NOTE: We have now added Doxygen to the continuous integration framework so you don't have to generate the docfiles yourself. When you submit a pull request Doxygen should be run automatically.
 
+**Variable Scoping**
+
+Variables should be declared in the smallest scope that are possible for the variables. In addition, variables should be declared and initialized on the same line if possible. Global variables should be minimized as they can easily produce bugs in the code. 
+
+**Structs**
+
+Whenever you have a data type whose only function is to store data, it is preferable to use a struct instead of a class. Using structs makes it more clear that the object does not have any additional methods and only stores data.
+
+**Function Modularity**
+Functions should be as short as possible, with each function performing a single, distinct task. If a function performs more than one task split the function into multiple functions. This keeps the code readable and maintainable.
+
+**Function Overloading**
+Overloading is preferable to using default arguments, so if you have a function that can take in different sets of parameters you should create a overloaded function for each parameter set. Default parameters can often lead to confusing logic which can be separated out into multiple functions. 
+
