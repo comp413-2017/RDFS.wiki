@@ -1,4 +1,5 @@
 Things to look for:
+- Make sure the author is not "Vagrant" - it should be the actual author.
 - Class / method documentation **at least.**
   - Did they use Doxygen to generate documentation?
 - All TODO items must have a name attached to them.
