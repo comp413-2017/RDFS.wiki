@@ -25,4 +25,4 @@ TODO: get .proto files compiled and linked correctly
     * Preferences > Build, Execution, Deployment > CMake
     * Add to environment variables:
       * Name: GTEST_ROOT
-      * Value: <path-to-googletest> 
+      * Value: \<path-to-googletest\> 
