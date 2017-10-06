@@ -19,8 +19,8 @@ TODO: get .proto files compiled and linked correctly
   * `unzip release-1.8.0.zip`
   * `rm release-1.8.0`
   * `cd googletest-release-1.8.0/googletest`
-  * cmake .
-  * make
+  * `cmake .`
+  * `make`
   * In CLion:
     * Preferences > Build, Execution, Deployment > CMake
     * Add to environment variables:
