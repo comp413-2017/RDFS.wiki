@@ -1,6 +1,7 @@
 These are the steps I took to get RDFS project setup with CLion on OSX:
 
 TODO(ejd6): get .proto files compiled and linked correctly
+
 TODO(ejd6): add instructions for installing hadoop hdfs 
 
 * Make sure you have [homebrew](https://brew.sh/) and [MacPorts](https://www.macports.org/) installed
