@@ -12,6 +12,7 @@
 
 **Workflow**
 * [Lint](https://github.com/comp413-2017/RDFS/wiki/Lint)
+* [Tests](https://github.com/comp413-2017/RDFS/wiki/Tests)
 * [Documentation](https://github.com/comp413-2017/RDFS/wiki/Documentation)
 
 **Style**
