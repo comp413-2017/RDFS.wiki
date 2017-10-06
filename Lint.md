@@ -19,3 +19,10 @@ In general, you should make a best-effort attempt to fix all reported lint error
 ## Adding new source directories
 
 If you add a new source directory to RDFS, you will need to tell the linter about its existence. Namely, you will need to add it to [`SOURCE_DIRECTORIES`](https://github.com/comp413-2017/RDFS/blob/7387c717b126e09f40d8eb2024805b5969ad31c0/.ci/test/lint.sh#L6) in `lint.sh`. Please tag a reviewer that appears in the blame [here](https://github.com/comp413-2017/RDFS/blame/develop/.ci/test/lint.sh) before merging such a change.
+
+## Enable the CLion CppLint plugin
+  * Preferences > Plugins > search repositories for "CLion-cpplint"
+  * Preferences > other settings > cpplint option
+    * On terminal in virtualenv: 
+      * copy `which python` output to "python path" in CLion
+      * copy `which cpplint` output to cpplint.py path in CLion
