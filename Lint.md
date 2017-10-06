@@ -2,15 +2,15 @@
 
 The linter ensures that code conforms to proper style standards. RDFS conforms to the [Google C++ Style Guide](https://google.github.io/styleguide/cppguide.html). RDFS uses [`cpplint`](https://github.com/cpplint/cpplint) to automate code style checks.
 
-Installing CPPLint:
+## Installation
 
-Globally:
+#### Globally
 
 ```bash
 $ sudo pip install cpplint==1.3.0
 ```
 
-Locally:
+#### Locally
 
 ```bash
 $ virtualenv env
@@ -18,16 +18,16 @@ $ source env/bin/activate
 $ pip install cpplint==1.3.0
 ```
 
-Running the linter:
+## Running
 
-For the entire codebase:
+#### On the entire codebase
 
 ```bash
 $ ./.ci/test/lint.sh
 # lint.sh will exit nonzero if there are any lint errors
 ```
 
-On a single file or directory:
+#### On a single file or directory
 
 ```bash
 # Note that invoking cpplint directly will not respect any ignored rules in lint.sh
