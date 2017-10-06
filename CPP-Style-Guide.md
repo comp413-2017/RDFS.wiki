@@ -1,5 +1,17 @@
 The styling conventions that we will be using are largely based off of the [Google C++ Style Guide](https://google.github.io/styleguide/cppguide.html). When in doubt, consult that guide for clarification on things that are not in this style guide.
 
+**CPPLint**
+* Installing this in a virtualenv is easier:
+  * `virtualenv env`
+  * `source env/bin/activate`
+  * `pip install cpplint`
+* Enable the CLion CppLint plugin
+  * Preferences > Plugins > search repositories for "CLion-cpplint"
+  * Preferences > other settings > cpplint option
+    * On terminal in virtualenv: 
+      * copy `which python` output to "python path" in CLion
+      * copy `which cpplint` output to cpplint.py path in CLion
+
 **Comments**
 
 Each method should have an accompanying comment explaining its function, inputs, and output. Any side effects of the method should also be noted. In addition, each class should have a comment that describes the use cases of the class. For method and class comments you should use the 
