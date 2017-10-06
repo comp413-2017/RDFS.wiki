@@ -11,7 +11,7 @@ $ sudo pip install cpplint==1.3.0
 # or install it into a virtualenv:
 $ virtualenv env
 $ source env/bin/activate
-$ pip install cpplint
+$ pip install cpplint==1.3.0
 ```
 Running the linter:
 ```bash
@@ -20,6 +20,7 @@ $ ./.ci/test/lint.sh
 ```
 ```bash
 # or on a single file or directory:
+# note that invoking cpplint directly will not respect any ignored rules in lint.sh
 $ cpplint <file>
 $ cpplint --recursive <directory>
 ```
