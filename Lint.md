@@ -4,33 +4,36 @@ The linter ensures that code conforms to proper style standards. RDFS conforms t
 
 Installing CPPLint:
 
+Globally:
+
 ```bash
 $ sudo pip install cpplint==1.3.0
 ```
+
+Locally:
+
 ```bash
-# or install it into a virtualenv:
 $ virtualenv env
 $ source env/bin/activate
 $ pip install cpplint==1.3.0
 ```
+
 Running the linter:
+
+For the entire codebase:
+
 ```bash
 $ ./.ci/test/lint.sh
 # lint.sh will exit nonzero if there are any lint errors
 ```
+
+On a single file or directory:
+
 ```bash
-# or on a single file or directory:
-# note that invoking cpplint directly will not respect any ignored rules in lint.sh
+# Note that invoking cpplint directly will not respect any ignored rules in lint.sh
 $ cpplint <file>
 $ cpplint --recursive <directory>
 ```
-
-* Enable the CLion CppLint plugin
-  * Preferences > Plugins > search repositories for "CLion-cpplint"
-  * Preferences > other settings > cpplint option
-    * On terminal in virtualenv: 
-      * copy `which python` output to "python path" in CLion
-      * copy `which cpplint` output to cpplint.py path in CLion
 
 ## Ignored lint rules
 
