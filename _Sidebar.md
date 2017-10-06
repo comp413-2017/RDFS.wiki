@@ -11,6 +11,7 @@
 * [2016 TODOs](https://github.com/comp413-2017/RDFS/wiki/2016-TODOs)
 
 **Workflow**
+* [Lint](https://github.com/comp413-2017/RDFS/wiki/Lint)
 * [Documentation](https://github.com/comp413-2017/RDFS/wiki/Documentation)
 
 **Style**
