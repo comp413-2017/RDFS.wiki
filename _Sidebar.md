@@ -10,6 +10,9 @@
 * [Adding a Test](https://github.com/comp413-2017/RDFS/wiki/Adding-a-Test)
 * [2016 TODOs](https://github.com/comp413-2017/RDFS/wiki/2016-TODOs)
 
+**Workflow**
+* [Documentation](https://github.com/comp413-2017/RDFS/wiki/Documentation)
+
 **Style**
 * [Code Reviews](https://github.com/comp413-2017/RDFS/wiki/How-to-Code-Review)
 * [Git / Github Conventions](https://github.com/comp413-2017/RDFS/wiki/Github-Conventions)
