@@ -1,9 +1,9 @@
 * Vagrant built in snapshotting (estimated time: <10 minute)
     * use `vagrant snapshot save RDFS_VM <snapshot-name>` to take a shapshot
       * replace `<snapshot-name>` with whatever you want.
-    * `vagrant snapshot restore RDFS_VM <snapshot-name>` to restore the most recent snapshot
       * If you get a message saying `The machine with the name 'RDFS_VM' was not found configured for
 this Vagrant environment.`, then run `vagrant status` to get a list of your running machines. Replace `RDFS_VM` with the name of the machine you are trying to snapshot, and try it again.
+    * `vagrant snapshot restore RDFS_VM <snapshot-name>` to restore the most recent snapshot
     * [more commands](https://www.vagrantup.com/docs/cli/snapshot.html)
 
 * Rebuilding the local disk (estimated time: 1 minute)
