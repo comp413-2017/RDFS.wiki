@@ -11,9 +11,11 @@
 * [2016 TODOs](https://github.com/comp413-2017/RDFS/wiki/2016-TODOs)
 
 **Workflow**
+* [Environment](https://github.com/comp413-2017/RDFS/wiki/Environment)
 * [Lint](https://github.com/comp413-2017/RDFS/wiki/Lint)
 * [Tests](https://github.com/comp413-2017/RDFS/wiki/Tests)
 * [Documentation](https://github.com/comp413-2017/RDFS/wiki/Documentation)
+* [Continuous Integration](https://github.com/comp413-2017/RDFS/wiki/Continuous-Integration)
 
 **Style**
 * [Code Reviews](https://github.com/comp413-2017/RDFS/wiki/How-to-Code-Review)
