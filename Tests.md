@@ -6,9 +6,10 @@ Tests will use the Google Test framework.
 
 ## Adding a new test
 
-1. New tests should be placed in the `test/` directory.
+1. New tests should be placed in the `~/rdfs/test` directory.
 2. Modify `CMakeLists.txt` to create an executable to run the test.
-3. Modify `.ci/test/main.sh` to invoke the test executable.
+  a. There is a file, tests/run-all/run-all-tests.cc, that creates an executable running all tests. If you create a new test executable, modify this to add yours.
+3. Modify `.ci/test/main.sh` to invoke the test executable. Keep it alphabetized.
 
 If you add a new test, please tag a reviewer on the blame [here](https://github.com/comp413-2017/RDFS/blame/develop/.ci/test/main.sh).
 
