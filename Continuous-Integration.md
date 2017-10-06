@@ -16,6 +16,16 @@ The RDFS CI build does the following:
 * Run all tests
 * Generate and publish documentation
 
+CI will run on:
+
+* Every commit you push to your development branch
+* Every pull requst
+* Every pull request merge commit into `develop`
+
+**Be aware** of the continuous integration status checks. If the build is **green**, that means your code passed compilation, lint, and tests. If the build is **red**, one of these stages failed, and you should check the build log to see where an error occurred.
+
+**Pull requests that fail CI are not permitted to be merged.** This is enforced by the repository, and it is your responsibility to ensure your code passes CI.
+
 ## Environment and Compilation
 
 *For general information about the environment, see the [Environment](https://github.com/comp413-2017/RDFS/wiki/Environment) wiki page.*
