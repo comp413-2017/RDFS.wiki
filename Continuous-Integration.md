@@ -52,6 +52,6 @@ CI will correctly fail the build if any unit tests fail.
 
 *For general information about the linter, see the [Documentation](https://github.com/comp413-2017/RDFS/wiki/Documentation) wiki page.*
 
-When building on the `develop` branch (and the `develop` branch only), the CI build will automatically generate documentation for that commit and push it to the static documentation site via Github Pages.
+When building on the `develop` branch (and the `develop` branch only), the CI build will automatically generate documentation for that commit and push it to the [static documentation site](https://github.com/comp413-2017/RDFS) via Github Pages.
 
 CI will never fail the build for the documentation publication step.
