@@ -1,10 +1,11 @@
 The styling conventions that we will be using are largely based off of the [Google C++ Style Guide](https://google.github.io/styleguide/cppguide.html). When in doubt, consult that guide for clarification on things that are not in this style guide.
 
-**CPPLint**
+**Installing CPPLint**
 * Installing this in a virtualenv is easier:
   * `virtualenv env`
   * `source env/bin/activate`
   * `pip install cpplint`
+  * To run linter: `cpplint <file>` or `cpplint --recursive <directory>`
 * Enable the CLion CppLint plugin
   * Preferences > Plugins > search repositories for "CLion-cpplint"
   * Preferences > other settings > cpplint option
