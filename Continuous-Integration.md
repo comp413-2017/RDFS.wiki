@@ -30,7 +30,7 @@ CI will run on:
 
 *For general information about the environment, see the [Environment](https://github.com/comp413-2017/RDFS/wiki/Environment) wiki page.*
 
-If any provision or compilation step is successful, CI will correctly fail the build. It does not make any sense to merge in code that does not compile.
+If any provision or compilation step is unsuccessful, CI will correctly fail the build. It does not make any sense to merge in code that does not compile.
 
 ## Lint
 
