@@ -17,7 +17,7 @@ TODO: get .proto files compiled and linked correctly
 * Download Google Test if necessary (run the following commands from where you want to install google test)
   * `wget https://github.com/google/googletest/archive/release-1.8.0.zip`
   * `unzip release-1.8.0.zip`
-  * `rm release-1.8.0.
+  * `rm release-1.8.0`
   * `cd googletest-release-1.8.0/googletest`
   * cmake .
   * make
