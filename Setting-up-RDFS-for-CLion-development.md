@@ -17,11 +17,12 @@ TODO: get .proto files compiled and linked correctly
 * Download Google Test if necessary (run the following commands from where you want to install google test)
   * `wget https://github.com/google/googletest/archive/release-1.8.0.zip`
   * `unzip release-1.8.0.zip`
-  * `rm release-1.8.0.zip`
-  * `nano ~/.bash_profile` (or `~./bashrc`, or `~/.zshrc`)
-  * Add this line to the bottom of your terminal profile
-    * `export GTEST_ROOT="<path-to-googletest/include>"`
-    * replace `<path-to- ... >` with the absolute pathname of the `include` directory in `googletest`.
-    * Note: you may have to quit/restart your terminal and/or CLion for this change to take effect.
-
- 
+  * `rm release-1.8.0.
+  * `cd googletest-release-1.8.0/googletest`
+  * cmake .
+  * make
+  * In CLion:
+    * Preferences > Build, Execution, Deployment > CMake
+    * Add to environment variables:
+      * Name: GTEST_ROOT
+      * Value: <path-to-googletest> 
