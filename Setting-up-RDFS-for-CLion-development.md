@@ -28,3 +28,5 @@ TODO(ejd6): add instructions for installing/linking hadoop hdfs
     * Add to environment variables:
       * Name: GTEST_ROOT
       * Value: \<path-to-googletest\> 
+
+Follow similar instructions (make and set environment variable) for Google Mock.
