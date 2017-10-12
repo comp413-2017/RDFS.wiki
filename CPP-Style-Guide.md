@@ -28,4 +28,19 @@ Overloading is preferable to using default arguments, so if you have a function 
 
 **Naming**
 
-Names of variables, functions, and classes should be optimized to be as clear as possible. Use of abbreviations and shorthand are acceptable in cases where their meaning is common knowledge, but if the longer versions are preferred. As far as casing goes, class and method names should use CamelCase while variable names should use snake_case. 
+Names of variables, functions, and classes should be optimized to be as clear as possible. Use of abbreviations and shorthand are acceptable in cases where their meaning is common knowledge, but if the longer versions are preferred. As far as casing goes, class and method names should use CamelCase while variable names should use snake_case.
+
+**TODOs**
+
+TODOs should be associated with a owner. The purpose of this is to maintain accountability for all accumulated technical debt, and to associate an owner with a future task.
+
+If you need to add a TODO item to the codebase, please use the following structure, replacing the owner with your Github username. Note that this is enforced by the linter; you will not be allowed to merge code with a TODO that doesn't have an owner.
+
+```cpp
+// TODO(LINKIWI): Handle the error return case
+if (!doSomethingThatMightError()) {
+  ...
+}
+```
+
+Whenever possible, after you merge code with a TODO item, create a new issue describing the TODO item's resolution step(s), and assign it to TODO item's owner. This prevents TODOs in the codebase from spiraling out of control with no clear ownership.
