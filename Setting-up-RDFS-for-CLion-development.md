@@ -30,3 +30,4 @@ TODO(ejd6): add instructions for installing/linking hadoop hdfs
       * Value: \<path-to-googletest\> 
 
 * Follow similar instructions (make and set environment variable) for Google Mock.
+* See the [lint page](https://github.com/comp413-2017/RDFS/wiki/Lint) CLion cpplint plugin installation instructions.
