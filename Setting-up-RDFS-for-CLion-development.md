@@ -8,7 +8,7 @@ TODO(ejd6): add instructions for installing/linking hadoop hdfs
   * This is just what I used, there are probably other ways to download these programs.
 * Open RDFS/CMakeLists.txt with CLion (File > Import Project > choose file)
   * You will probably get build errors
-  * Important: make sure CLion is using the cmake installed on your computer (NOT bundled cmake)
+  * Note: I had to make sure CLion is using the cmake installed on my computer (NOT bundled cmake)
     * Check Preferences > Build, Execution, Deployment > Toolchains
   * You can install cmake from [here](https://cmake.org/install/)
   * Update it to at least v3.8 using `brew upgrade cmake`
