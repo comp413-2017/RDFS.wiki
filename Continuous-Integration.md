@@ -30,12 +30,12 @@ CI will run on:
 
 * Your commit has one or more of a compile failure, lint error, or test failure.
 * Start by going to the build page. In a pull request, click the `Details` link next to the status check `The Travis CI build failed `. For a commit, click on the red X next to the commit on your branch's commit history.
-* Scroll through the job log on the build page. Generally speaking, you can skip over the Travis environment initialization steps and the provisioning steps (all the commands that start with `$ ./.ci/install`). These steps shouldn't error; if one of them does, ping us in #improvements and we'll look into it.
+* Scroll through the job log on the build page. Generally speaking, you can skip over the Travis environment initialization steps and the provisioning steps (all the commands that start with `$ ./.ci/install`). These steps shouldn't error; if one of them does, ping us in [#improvements](https://comp413squad.slack.com/messages/C77HM8EM8/) and we'll look into it.
 * Look for any output in red that says `The command "<command>" exited with 1.` This is the step that failed.
 * Scroll through the output of the command that failed. It should provide you some insight into what went wrong.
 * Fix the error, commit, and push again. A new build will run for that new commit.
 
-If, after reviewing the above, you believe your build failed when it shouldn't have, ping us in #improvements.
+If, after reviewing the above, you believe your build failed when it shouldn't have, ping us in [#improvements](https://comp413squad.slack.com/messages/C77HM8EM8/).
 
 ## Environment and Compilation
 
