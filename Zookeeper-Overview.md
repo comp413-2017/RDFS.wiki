@@ -78,7 +78,7 @@ Each bullet point represents a root (`/`) level ZNode in ZooKeeper. The nested b
 
 ### get_block_locations # 
 - No locking required.
-- NameNode calls [`ZKNNClient::get_block_locations(path, offset, length)`](https://github.com/comp413-2017/RDFS/blob/develop/zookeeper/source/zk_nn_client.cc#L867).
+- NameNode calls [`ZKNNClient::get_block_locations(path, offset, length)`](https://github.com/comp413-2017/RDFS/blob/develop/zookeeper/source/zk_nn_client.cc#L974).
   - Checks that the file is not under construction.
   - Gets the block size for the file
 
