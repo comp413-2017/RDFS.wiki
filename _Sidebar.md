@@ -2,6 +2,7 @@
 **RDFS Overview**
 * [Data Flow](https://github.com/comp413-2017/RDFS/wiki/Data-Flow-Overview)
 * [Zookeeper](https://github.com/comp413-2017/RDFS/wiki/Zookeeper-Overview)
+* [Command Line](https://github.com/comp413-2017/RDFS/wiki/Command-Line)
 
 **Development**
 * [Snapshotting VM](https://github.com/comp413-2017/RDFS/wiki/Snapshotting-VirtualBox)
