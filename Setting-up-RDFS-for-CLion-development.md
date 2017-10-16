@@ -17,6 +17,9 @@ TODO(ejd6): add instructions for installing/linking hadoop hdfs
 * Install/upgrade protobuf to make Clion link correctly
   * Follow instructions in this link for Mac: 
     https://apache.googlesource.com/camel/+/refs/heads/master/components/camel-protobuf/ReadMe.md?autodive=0%2F
+* Install zookeeper to make Clion link
+  * Follow instructions in this link for Mac:
+    http://macappstore.org/zookeeper/
 * Install boost on if necessary
   * `sudo port install boost`
 * Download Google Test if necessary (run the following commands from where you want to install google test)
