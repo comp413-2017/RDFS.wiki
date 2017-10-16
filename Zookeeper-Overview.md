@@ -154,30 +154,30 @@ return block_locations
 - All NameNodes will watch the children of `/work_queues/block_reports/` using `get_children`.
 - A watch is triggered by a new block report from DataNode with `<datanode_id>`:
   - NameNode locks `/work_queues/block_reports/<datanode_id>`, and for each child ZNode UUID with payload `size_of_block`:
-    - If `/health/datanodes/<datanode_id>/<UUID>` exists:
+    - If `/health/<datanode_id>/<UUID>` exists:
       - Check that payload sizes are equal.
       - If not, report `<datanode_id>`'s block as corrupt.
-    - If `/health/datanodes/<datanode_id>/<UUID>` does not exist:
-      - Create `/health/datanodes/<datanode_id>/<UUID>` with payload `size_of_block`.
+    - If `/health/<datanode_id>/<UUID>` does not exist:
+      - Create `/health/<datanode_id>/<UUID>` with payload `size_of_block`.
       - Create a new ZNode at `/block_locations/<UUID>/<datanode_id>`
-  - NameNode checks `/health/datanodes/<datanode_id>/blocks`, and for each child ZNode UUID with payload `size_of_block`:
+  - NameNode checks `/health/<datanode_id>/blocks`, and for each child ZNode UUID with payload `size_of_block`:
     - If `/work_queues/blockreport/<datanode_id>/<UUID>` does not exist:
-      - Delete `/health/datanodes/<datanode_id>/blocks/<UUID>`
+      - Delete `/health/<datanode_id>/blocks/<UUID>`
       - Delete `/block_locations/<UUID>/<datanode_id>`
-- Note: the lock on `/work_queues/block_reports/<datanode_id>` is not deleted until after processing `/health/datanodes/<datanode_id>/blocks`.
+- Note: the lock on `/work_queues/block_reports/<datanode_id>` is not deleted until after processing `/health/<datanode_id>/blocks`.
 
 ## Cluster Health Use Cases for Zookeeper #
 
 ### Watching for DataNode death #
-- Each NameNode watches all ZNodes at `/health/datanodes/<datanode_id>`.
+- Each NameNode watches all ZNodes at `/health/<datanode_id>`.
 - If the watch is triggered and there is no ephemeral ZNode child for a DataNode
-  - Lock `/health/datanodes/<datanode_id>`
-  - For each block (ZNode UUID) in `/health/datanodes/<datanode_id>/blocks`:
+  - Lock `/health/<datanode_id>`
+  - For each block (ZNode UUID) in `/health/<datanode_id>/blocks`:
     - Delete ZNode `/block_locations/<UUID>/<datanode_id>`.
     - Find a new target DataNode for the block.
     - If `/work_queues/delete/<datanode_id>/<UUID>` does not exist, create `/work_queues/replicate/<targetID>/<UUID>`
   - For each ZNode in `/work_queues/replicate/<datanode_id>/`, re-replicate the block and delete the ZNode.
-  - Delete ZNode `/health/datanodes/<datanode-id>` recursively.
+  - Delete ZNode `/health/<datanode-id>` recursively.
   - Delete the lock.
  
 ## DataNode Use Cases for Zookeeper #
@@ -188,14 +188,14 @@ return block_locations
 - Creates `/work_queues/wait_for_acks/<block-uuid>/<datanode-id>`
 - Deletes lock.
 - Create `/block_locations/<block-uuid>/<datanode-id>`
-- Create `/health/datanodes/<datanode-id>/<block-uuid>` with payload `size_of_block`.
+- Create `/health/<datanode-id>/<block-uuid>` with payload `size_of_block`.
 
 ### Replicating Blocks #
 - DataNodes watch `/work_queues/replicate/<datanode_id>`
 - When the watch is triggered, the DataNode reads the first child's payload `block_uuid`.
 - DataNode replicates block with the given UUID.
 - DataNode deletes `/work_queues/replicate/<datanode_id>/<block_uuid>`
-- Creates `/health/datanodes/<datanode_id>/<block_uuid>` with payload `size_of_block`
+- Creates `/health/<datanode_id>/<block_uuid>` with payload `size_of_block`
 - Creates `/block_locations/<block_uuid>/<datanode_id>`
 
 ### Deleting Blocks #
@@ -203,13 +203,13 @@ return block_locations
 - When the watch is triggered, the DataNode reads the first child's payload `block_uuid`.
 - DataNode deletes the block with the given UUID.
 - DataNode deletes `/work_queues/delete/<datanode_id>/`
-- DataNode deletes `/health/datanodes/<datanode_id>/<block_uuid>`
+- DataNode deletes `/health/<datanode_id>/<block_uuid>`
 - DataNode deletes `/block_locations/<block_uuid>/<datanode_id>/`
 
 ### Writing a heartbeat #
-- Create `/health/datanodes/<datanode_id>/heartbeat` if it doesn't exist.
+- Create `/health/<datanode_id>/heartbeat` if it doesn't exist.
   - This ZNode has `DATANODE_IS_DEAD` timeout.
-- Write each storage failure sequentially to `/health/datanodes/<datanode_id>/failures`
+- Write each storage failure sequentially to `/health/<datanode_id>/failures`
 
 ### Writing a Block Report #
 - Create `/work_queues/blockreport/<datanode_id>`
