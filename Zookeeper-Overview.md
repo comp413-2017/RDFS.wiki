@@ -34,12 +34,11 @@ Each bullet point represents a root (`/`) level ZNode in ZooKeeper. The nested b
     - `<file_name>: {replication_factor: int, block_size: long, * under_construction: int, file_type: int, access_time: uint64, owner: string,  group: string, length: uint64}`
       - `<block_id_seq>: {id: UUID}`
 - `/health`
-  - `datanodes`
-    - `<datanode_id>`
-      - `Heartbeat`
-      - `stats`
-      - `blocks`
-        - `<block_uuid>`
+  - `<datanode_id>`
+    - `Heartbeat`
+    - `stats`
+    - `blocks`
+      - `<block_uuid>`
 - `/block_locations`
   - `<block_uuid>: {file: string, replication_factor: int}`
     - `<datanode-id>`
