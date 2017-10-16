@@ -22,6 +22,10 @@ TODO(ejd6): add instructions for installing/linking hadoop hdfs
     http://macappstore.org/zookeeper/
   * Check that the Zookeeper header file is at /usr/local/include/zookeeper/zookeeper.h
   * In Clion, do File -> Synchronize and File -> Reload CMake Project
+* Make Clion find hadoop::hdfs
+  * Navigate to a proto file in RDFS/proto (e.g. acl.proto)
+  * If at the top of the file, there is a yellow line suggesting to install a CLion plugin to compile *.proto, 
+    install the plugin. CLion should be able to compile the protos and generate hadoop::hdfs namespace correctly.
 * Install boost on if necessary
   * `sudo port install boost`
 * Download Google Test if necessary (run the following commands from where you want to install google test)
