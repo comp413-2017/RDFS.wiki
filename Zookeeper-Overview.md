@@ -160,7 +160,7 @@ return block_locations
       - If not, report `<datanode_id>`'s block as corrupt.
     - If `/health/datanodes/<datanode_id>/<UUID>` does not exist:
       - Create `/health/datanodes/<datanode_id>/<UUID>` with payload `size_of_block`.
-      - Create a new ZNode at `/block_locationr/<UUID>/<datanode_id>`
+      - Create a new ZNode at `/block_locations/<UUID>/<datanode_id>`
   - NameNode checks `/health/datanodes/<datanode_id>/blocks`, and for each child ZNode UUID with payload `size_of_block`:
     - If `/work_queues/blockreport/<datanode_id>/<UUID>` does not exist:
       - Delete `/health/datanodes/<datanode_id>/blocks/<UUID>`
