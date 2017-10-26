@@ -194,9 +194,9 @@ return block_locations
 - DataNodes watch `/work_queues/replicate/<datanode_id>`
 - When the watch is triggered, the DataNode reads the first child's payload `block_uuid`.
 - DataNode replicates block with the given UUID.
-- DataNode deletes `/work_queues/replicate/<datanode_id>/<block_uuid>`
 - Creates `/health/<datanode_id>/<block_uuid>` with payload `size_of_block`
 - Creates `/block_locations/<block_uuid>/<datanode_id>`
+- DataNode deletes `/work_queues/replicate/<datanode_id>/<block_uuid>`
 
 ### Deleting Blocks #
 - DataNodes watch `/work_queues/delete/<datanode_id>/`
