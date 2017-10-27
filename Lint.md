@@ -18,6 +18,10 @@ $ source env/bin/activate
 $ pip install cpplint==1.3.0
 ```
 
+###### For Windows
+
+$ pip install cpplint==1.3.0
+
 ## Running
 
 #### On the entire codebase
