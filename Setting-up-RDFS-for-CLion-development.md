@@ -131,7 +131,10 @@ If CLion is still unhappy after the above process, you may try some of the follo
 
 # Windows
 
+ - [Chocolatey](https://chocolatey.org/) is a package installer comparable to HomeBrew
+
 TODO: Windows folks, please summarize your experience here :).
+
 
 # Common
 
