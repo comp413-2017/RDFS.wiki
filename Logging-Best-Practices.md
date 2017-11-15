@@ -21,7 +21,7 @@ EL++ has 10 levels (0 - 9) available. Below are the use cases for the levels tha
 ### A Note About Config Files
 Note that the logging file configuration requires a fully qualified path to the logging file, e.g. `/home/vagrant/rdfs/build/etc`
 
-### Turn Off Logging to Terminal
+### Turn Off Console Logging
 
 Sometimes you would like to reduce the amount of clutter printed to your terminal. There are at least two ways to do this.
 
@@ -36,6 +36,6 @@ Sometimes you would like to reduce the amount of clutter printed to your termina
 
 ## ZooKeeper
 
-### Turn Off Logging to Terminal
+### Turn Off Console Logging
 
 This can be done by modifying *~/zookeeper/conf/log4j.properties*, changing `zookeeper.console.threshold` to something high enough, such as ERROR.
