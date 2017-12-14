@@ -4,6 +4,7 @@
 * [Zookeeper](https://github.com/comp413-2017/RDFS/wiki/Zookeeper-Overview)
 * [Command Line](https://github.com/comp413-2017/RDFS/wiki/Command-Line)
 * [webRDFS](https://github.com/comp413-2017/RDFS/wiki/WebRDFS)
+* [Hive](https://github.com/comp413-2017/RDFS/wiki/Hive-(with-EC))
 
 **Development**
 * [Snapshotting VM](https://github.com/comp413-2017/RDFS/wiki/Snapshotting-VirtualBox)
